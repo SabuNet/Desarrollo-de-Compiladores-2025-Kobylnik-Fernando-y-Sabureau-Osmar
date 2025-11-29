@@ -1,0 +1,198 @@
+
+Pendientes 04/11:
+int x,y,z; no almacena bien en la tabla de simbolos. (ver) solucionar.
+Sumamos gramaticar de funcion ? func(){} ? 
+
+Consultas a Pablo 04:
+¿El || y && deben incluirse en la polaca?
+
+Los FOR y los IF aumentan alcance en la tabla de simbolos? o solo funcoines?
+porque en nuestro lenguaje todas las variables se declaran al principio.
+
+
+	
+
+Comenzar a ver la polaca. almacena en una pila.
+
+Comenzar a ver MASM
+
+
+int a,b,c;
+a := b + c * 3;
+
+bc3*+a:=
+
+a := (b + c) * 3;
+bc+3*a:=
+
+
+33 99 * a c / + b =
+
+
+
+
+for (int i = 0; i < polaca_index; i++)
+    printf("%s ", polaca[i]);
+printf("\n");
+
+Almacenar en la pila = b3+c+a:=
+
+b3+
+
+
+MOV Ax, b
+ADD Ax, 3
+ADD Ax, c
+
+BEGIN
+	INT X := 8;
+	INT a := x + 3;
+	INT b := 10;
+	x := 3;
+
+END
+
+
+ID	| ALCANCE	| VALOR
+X	| 0		| 8
+a	| 0		| NULL
+b	| 0		| 10
+
+
+Saltos:
+
+falto un >
+3 b = b 2 1 BF L1 b / c 9 * + a = TRUE 9 b / c 3 * + a = 
+
+if(b>=2 || b<30){
+
+
+
+
+
+
+/ Polaca IF
+if(5 > 6){
+	a := 1
+}
+a := 2
+
+6 5 CMP JLE +4 1 a := 2 a :=
+
+/ Polaca IF AND
+if(5 > 6 && 4<2){
+	a := 1
+}
+a := 2
+
+6 5 CMP JLE +10 2 4 CMP JGE +5 AUX True = JMP +5 AUX False = JMP +3 1 a := 2 a :=
+
+
+/ Polaca IF OR
+if(5 > 6 || 4<2){
+	a := 1
+}
+a := 2
+
+6 5 CMP JLE +2 JMP +6 2 4 CMP JGE +5 AUX True = JMP +5 AUX False = JMP +3 1 a := 2 a :=
+
+JLE = JUMP LESS EQUAL
+JMP = SALTO INCOND
+JGE = 
+
+// FOR
+INT I,A,B;
+FOR (I:=0 ; I < 3 ; I++ ){
+	A := I+1;
+}
+B := 2;
+
+0 I := I 3 CMP JGE +13 I 1 + A := 1 I + I := JMP -15 2 B :=
+
+
+
+ 0: 4
+ 1: 3
+ 2: <
+ 3: JG     # Si 4<3 es TRUE, salta al cuerpo (15)
+ 4: 15
+ 5: 5
+ 6: 2
+ 7: >
+ 8: JLE    # Si 5>2 es FALSE, salta fuera del if (19)
+ 9: 19
+10: 1
+11: 2
+12: <
+13: JLE    # Si 1<2 es FALSE, salta fuera del if (19)
+14: 19
+15: 1      # Cuerpo del IF
+16: a
+17: =
+18: JMP    # Salto incondicional para salir del if
+19: 20
+20: 2      # Después del IF
+21: a
+22: =
+
+
+
+
+
+begin
+int a;
+if(4 < 3 || 5 > 2 && 1 < 2){
+	a := 1;
+}
+a := 2;
+end
+
+for(a := 0; a < c; a++){
+    a :=  88;
+}
+a :=99;
+
+
+    int result = system("fasm asm\\hola.asm asm\\hola.exe");
+
+    if (result == 0) {
+        printf("Compilacion exitosa. Se genero hola.exe\n");
+    } else {
+        printf("Error al ejecutar FASM. CCodigo: %d\n", result);
+    }
+
+
+
+        if (isdigit($3[0]) || 
+           (($3[0] == '-' || $3[0] == '+') && isdigit($3[1]))) {
+            int valor = atoi($3);
+            setSymbolValue(&table, $1, valor);
+            }
+
+
+
+
+
+
+if (a > 9) {
+    a := 90;
+}
+
+9 a > 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

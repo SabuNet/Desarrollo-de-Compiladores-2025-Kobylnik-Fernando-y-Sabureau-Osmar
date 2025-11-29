@@ -1,0 +1,10 @@
+begin
+int a;
+a := 8;
+
+if (a > 7) {
+    a := 90;
+}
+
+print(a);
+end

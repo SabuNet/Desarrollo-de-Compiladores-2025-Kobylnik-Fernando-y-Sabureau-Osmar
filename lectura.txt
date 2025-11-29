@@ -1,0 +1,124 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+//definimos maximos
+#define MAX_STACK_SIZE 100
+#define MAX_VECTOR_SIZE 32
+
+//acceso a funciones para probar
+bool fArchivo = false;  //Funciona Correctamente
+bool fEstado = false;	//Funciona Correctamente
+bool fyylex = true;     //Funciona Correctamente.
+bool fimprimirC = false;//Funciona Correctamente
+
+char caracter;
+char reversedVector[MAX_VECTOR_SIZE];
+
+int alcanceInicial = 0;
+int alcanceActual = 0;
+int alcanceContador = 1;
+
+bool alcance;
+bool declaracion;
+
+// Definición de la estructura para cada símbolo
+typedef struct {
+    char id[1000];   // Almacena el identificador (nombre del símbolo)
+    int value;     				// Valor asociado al símbolo
+    int scope;     				// Alcance (nivel de visibilidad)
+} Symbol;
+
+// Definición de la tabla de símbolos como un array de structs
+typedef struct {
+    Symbol *symbols;  // Array dinámico de símbolos
+    int size;         // Tamaño actual de la tabla
+    int capacity;     // Capacidad máxima de la tabla
+} SymbolTable;
+
+////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////
+
+void initSymbolTable(SymbolTable *table, int initialCapacity) {
+    table->symbols = (Symbol*)malloc(initialCapacity * sizeof(Symbol));
+    if (table->symbols == NULL) {
+        printf("Error: no se pudo asignar memoria para la tabla de símbolos\n");
+        exit(1);
+    }
+    table->size = 0;
+    table->capacity = initialCapacity;
+}
+
+////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////
+
+// Agregar un símbolo a la tabla, asignando -1 como valor nulo
+void addSymbol(SymbolTable *table, const char *id, int scope) { 
+    // Mostrar el valor de id y scope antes de hacer cualquier cosa
+    printf("Valor de id: %s\n", id ? id : "NULL");
+    printf("Valor de scope: %d\n", scope);
+
+    // Si el tamaño supera la capacidad, duplicar la capacidad
+    if (table->size >= table->capacity) {
+    	printf("Hola 1\n");
+        table->capacity *= 2;
+        table->symbols = (Symbol*)realloc(table->symbols, table->capacity * sizeof(Symbol));
+    }
+    printf("Hola 1\n");
+    printf("indice actual (size): %d\n", table->size);
+    // Copiar el id a la tabla de símbolos
+    strcpy(table->symbols[table->size].id, "auto");
+
+    printf("Hola 2\n");
+
+    // Asignar -1 como valor nulo
+    table->symbols[table->size].value = -1;  
+    table->symbols[table->size].scope = scope;
+
+    // Incrementar el tamaño de la tabla
+    table->size++;
+}
+
+////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////
+
+char* buscarLabReservada(){
+	
+	SymbolTable table; 					    // declaracion de tabla de simbolos
+	if (tablaInicializada == false){		// Inicializar la tabla de símbolos
+    	initSymbolTable(&table, 10);	
+		tablaInicializada = true;
+		freeSymbolTable(&table);		
+	}			
+    
+	//	printf("%s",reversedVector);
+    if (strcmp(reversedVector, "begin") == 0) {
+    	return "<BEGIN>";
+    }
+    if (strcmp(reversedVector, "end") == 0) {
+    	return "<END>";
+    }
+	if (strcmp(reversedVector, "if") == 0) {
+    	alcance = true;		//Condicion if
+   		alcanceActual = alcanceContador++;	//Aumenta el alcance
+  		return "<IF>";
+    }
+    if (strcmp(reversedVector, "for") == 0) {
+    	alcance = true;		//Condicion for 
+    	alcanceActual = alcanceContador++;	//Aumenta el alcance
+    	return "<FOR>";
+    }
+    if (strcmp(reversedVector, "int") == 0) {
+    	declaracion = true;
+    	return "<INT>";
+    }
+    if (strcmp(reversedVector, "print") == 0) {
+    	return "<PRINT>";
+    }
+   	if (declaracion == true && alcance == true){
+   		//guardar en tabla de simbolos
+	}
+
+    addSymbol(&table, reversedVector, alcanceActual);
+    return "<ID>";
+}

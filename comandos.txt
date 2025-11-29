@@ -1,0 +1,13 @@
+Compilar proyecto
+    gcc main.c parser.tab.c analizadorLexico.c tablaSimbolos.c asm.c -o compilador.exe
+
+parser  
+    win_bison parser.y
+
+ejecutar
+    .\compilador.exe archivos_correctos\ejemplo1.txt
+
+formatear codigo
+    Ctrl + a
+    Alt + Shift + f
+    Ctrl + S

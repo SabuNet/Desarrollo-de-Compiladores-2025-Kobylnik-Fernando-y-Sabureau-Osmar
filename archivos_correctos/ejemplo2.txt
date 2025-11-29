@@ -1,0 +1,8 @@
+begin
+int a;
+a:=8;
+if (a > 4 && a > 2) {
+    a := 90; 
+}
+print(a);
+end
